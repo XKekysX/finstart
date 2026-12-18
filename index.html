@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ФинСтарт Бизнес 2026 — Бесплатная регистрация ИП и сравнение РКО</title>
+  <meta name="description" content="Сравнение банков для открытия ИП за 0 ₽ и расчетного счета (РКО) в 2026 году. Подбор под маркетплейсы, услуги, онлайн-бизнес и действующих ИП." />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #10b981;
+      --border: #e5e7eb;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--text); }
+
+    /* Hero + Quiz */
+    .hero {
+      padding: 40px 0 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .hero-stats span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-stats span::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-progress {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .quiz-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+    }
+    .quiz-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quiz-btn:hover {
+      border-color: var(--primary);
+      background: #f8fbff;
+    }
+    .quiz-btn small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    .quiz-back {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Section */
+    section { padding: 36px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .offer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .offer-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      margin-bottom: 10px;
+    }
+    .offer-badge.top {
+      background: #ecfdf5;
+      color: #047857;
+    }
+    .offer-name {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .offer-type {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .offer-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .offer-list li {
+      padding-left: 18px;
+      position: relative;
+    }
+    .offer-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: 900;
+      position: absolute;
+      left: 4px;
+    }
+    .offer-note {
+      font-size: 12px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .cta-btn {
+      display: block;
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .cta-btn:hover { background: var(--primary-hover); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #f9fafb;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Cheat Sheet */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .info-box h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .info-box p, .info-box li {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .info-box ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* FAQ */
+    .faq { display: grid; gap: 10px; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    details p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 24px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo"><span class="logo-dot"></span>ФинСтарт Бизнес</div>
+    <nav>
+      <a href="#offers">Сравнение банков</a>
+      <a href="#table">Таблица тарифов</a>
+      <a href="#guide">ОКВЭД и УСН</a>
+      <a href="#faq">Частые вопросы</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO + QUIZ -->
+  <section class="hero">
+    <div>
+      <span class="hero-tag">Актуальные условия 2026</span>
+      <h1>Откройте ИП за 0 ₽ и выберите лучший банк для РКО</h1>
+      <p>Подберите тариф без абонентской платы, с бесплатной регистрацией бизнеса и выгодным выводом выручки для маркетплейсов, услуг или действующего ИП.</p>
+      <div class="hero-stats">
+        <span>Без госпошлины 800 ₽</span>
+        <span>Заявка онлайн за 5 минут</span>
+        <span>Доставка документов курьером</span>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quiz">
+      <div class="quiz-progress" id="quizProgress">Шаг 1 из 2</div>
+      <div class="quiz-title" id="quizTitle">Что вам нужно сейчас?</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <button class="quiz-back" id="quizBack" style="display:none;">← Вернуться к выбору</button>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section id="offers">
+    <div class="section-head">
+      <div>
+        <h2>Подобранные предложения</h2>
+        <p id="filterHint">Выберите фильтр под вашу задачу или пройдите квиз выше</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-pill active" data-filter="all">Все банки</button>
+        <button class="filter-pill" data-filter="reg">Открыть ИП с нуля</button>
+        <button class="filter-pill" data-filter="rko">Уже есть ИП (РКО)</button>
+        <button class="filter-pill" data-filter="mp">Маркетплейсы (WB/Ozon)</button>
+      </div>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- TABLE -->
+  <section id="table">
+    <div class="section-head">
+      <div>
+        <h2>Сводная таблица условий</h2>
+        <p>Короткое сравнение ключевых параметров без мелкого шрифта</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Банк</th>
+            <th>Формат</th>
+            <th>Обслуживание</th>
+            <th>Кому подойдет лучше всего</th>
+            <th>Ссылка</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guide">
+    <div class="section-head">
+      <div>
+        <h2>Шпаргалка перед открытием ИП</h2>
+        <p>3 вещи, которые сэкономят вам время и деньги на старте</p>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>1. ОКВЭД для маркетплейсов</h3>
+        <ul>
+          <li><strong>47.91</strong> — основной код для торговли на Wildberries, Ozon и Яндекс Маркете.</li>
+          <li><strong>47.99</strong> — дополнительный код для прочей розничной торговли вне магазинов.</li>
+          <li>Не добавляйте лишние коды «на всякий случай» — это снижает риск вопросов от банка.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>2. Не забудьте про УСН</h3>
+        <p>Если не подать уведомление о переходе на УСН в первые <strong>30 дней</strong> после регистрации ИП, налоговая автоматически переведет вас на ОСНО с НДС. При регистрации через банк уведомление формируется сразу.</p>
+      </div>
+      <div class="info-box">
+        <h3>3. Зачем нужен второй счет</h3>
+        <p>Опытные ИП открывают резервный бесплатный счет на тарифе за 0 ₽/мес. Если основной банк приостановит операции для проверки документов по 115-ФЗ, бизнес продолжит работать без простоев.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="section-head">
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Действительно ли регистрация ИП через банк бесплатная?</summary>
+        <p>Да. При электронной подаче документов через банк-партнер госпошлина 800 ₽ не взимается, а выпуск электронной подписи и отправка документов в ФНС также проходят бесплатно.</p>
+      </details>
+      <details>
+        <summary>Нужно ли ехать в налоговую или к нотариусу?</summary>
+        <p>Нет. Представитель банка сам приедет в удобное место для подписания документов, после чего заявка отправляется в налоговую онлайн.</p>
+      </details>
+      <details>
+        <summary>Сколько времени занимает открытие счета?</summary>
+        <p>Для действующих ИП реквизиты часто выдают в день заявки, а регистрация нового ИП в ФНС обычно занимает 3–5 рабочих дней.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>ФинСтарт Бизнес — информационный каталог для сравнения условий регистрации бизнеса и расчетно-кассового обслуживания (РКО). Не является кредитной организацией или финансовой рекомендацией.</p>
+  </div>
+</footer>
+
+<script>
+  /**
+   * ВСТАВЬТЕ ВАШИ РЕАЛЬНЫЕ ПАРТНЕРСКИЕ ССЫЛКИ ИЗ SALEADS.PRO СЮДА.
+   * Параметры ?s4= (источник трафика) и s3= (ключ оффера) подставятся автоматически.
+   */
+  const OFFERS_CONFIG = [
+    {
+      id: "alfa_reg",
+      enabled: true,
+      name: "Альфа-Банк",
+      type: "Регистрация ИП/ООО + РКО",
+      badge: "Топ для старта",
+      badgeTop: true,
+      fee: "0 ₽ на старте",
+      bestFor: "Новые ИП, услуги, онлайн-бизнес",
+      tags: ["all", "reg", "mp"],
+      features: [
+        "Бесплатная регистрация ИП без госпошлины 800 ₽",
+        "Электронная подпись и отправка в ФНС онлайн",
+        "Подбор ОКВЭД и подача заявления на УСН",
+        "Открытие расчетного счета и онлайн-бухгалтерия"
+      ],
+      note: "Вся РФ. Подходит тем, у кого еще нет ИП.",
+      url: "https://my.saleads.pro/s/rJp84?erid=2VtzqwHSHcA"
+    },
+    {
+      id: "alfa_rko",
+      enabled: true,
+      name: "Альфа-Банк",
+      type: "Открытие расчетного счета (РКО)",
+      badge: "Для действующих ИП",
+      badgeTop: true,
+      fee: "от 0 ₽/мес",
+      bestFor: "ИП и ООО со сроком регистрации от 30 дней",
+      tags: ["all", "rko", "mp"],
+      features: [
+        "Бесплатное открытие и базовое обслуживание",
+        "Кэшбэк до 5% за бизнес-расходы",
+        "Бонусы на развитие и удобное мобильное приложение",
+        "Сервис проверки рисков «Индикатор риска»"
+      ],
+      note: "Важно: заявки принимаются для ИП/ООО со сроком регистрации от 30 календарных дней.",
+      url: "https://my.saleads.pro/s/423oa?erid=2VtzqvmhUJS"
+    },
+    {
+      id: "rshb_rko",
+      enabled: true,
+      name: "Россельхозбанк (РСХБ)",
+      type: "Открытие расчетного счета (РКО)",
+      badge: "Надежный выбор",
+      badgeTop: false,
+      fee: "0 ₽ на базовом тарифе",
+      bestFor: "Действующие ИП, регионы, АПК, резервный счет",
+      tags: ["all", "rko"],
+      features: [
+        "Бесплатное открытие и обслуживание на базовом тарифе",
+        "Почти 1 500 офисов по всей России",
+        "Выгодные пакеты для бизнеса и проверка контрагентов",
+        "Хорошо подходит как второй резервный счет"
+      ],
+      note: "Удобный вариант для действующих предпринимателей и регионального бизнеса.",
+      url: "https://my.saleads.pro/s/agc6w?erid=2VtzqwL5VLP"
+    },
+    {
+      id: "ubrir_rko",
+      enabled: true,
+      name: "УБРиР",
+      type: "Открытие расчетного счета (РКО)",
+      badge: "Резервный счет",
+      badgeTop: false,
+      fee: "0 ₽ (Промо / Промо Лайт)",
+      bestFor: "Действующие ИП 25+ лет от 30 дней",
+      tags: ["all", "rko"],
+      features: [
+        "0 ₽ за открытие счета и эквайринга",
+        "Возврат комиссии по СБП в первый месяц",
+        "Бесплатная бизнес-карта с кэшбэком",
+        "Простые пакетные тарифы"
+      ],
+      note: "Стоп-критерии банка: заявителю должно быть от 25 лет, а юрлицу/ИП — от 30 дней.",
+      url: "https://my.saleads.pro/s/057i9?erid=2VtzqwWFGcN"
+    }
+  ];
+
+  // Получаем метку источника трафика из URL (например ?s4=youtube)
+  const urlParams = new URLSearchParams(window.location.search);
+  const trafficSource = urlParams.get("s4") || urlParams.get("utm_source") || "direct";
+
+  function buildTrackedUrl(baseUrl, offerId) {
+    if (!baseUrl || baseUrl.startsWith("PASTE_")) return "#offers";
+    const sep = baseUrl.includes("?") ? "&" : "?";
+    return `${baseUrl}${sep}s3=${encodeURIComponent(offerId)}&s4=${encodeURIComponent(trafficSource)}`;
+  }
+
+  let currentFilter = "all";
+
+  function renderOffers() {
+    const grid = document.getElementById("cardsGrid");
+    const tbody = document.getElementById("tableBody");
+    const activeOffers = OFFERS_CONFIG.filter(o => o.enabled);
+    const filtered = activeOffers.filter(o => o.tags.includes(currentFilter));
+
+    grid.innerHTML = filtered.map(o => `
+      <article class="offer-card">
+        <span class="offer-badge ${o.badgeTop ? "top" : ""}">${o.badge}</span>
+        <div class="offer-name">${o.name}</div>
+        <div class="offer-type">${o.type}</div>
+        <ul class="offer-list">
+          ${o.features.map(f => `<li>${f}</li>`).join("")}
+        </ul>
+        ${o.note ? `<div class="offer-note">${o.note}</div>` : ""}
+        <a class="cta-btn" href="${buildTrackedUrl(o.url, o.id)}" target="_blank" rel="noopener noreferrer">
+          Перейти к оформлению →
+        </a>
+      </article>
+    `).join("");
+
+    tbody.innerHTML = activeOffers.map(o => `
+      <tr>
+        <td><strong>${o.name}</strong></td>
+        <td>${o.type}</td>
+        <td>${o.fee}</td>
+        <td>${o.bestFor}</td>
+        <td>
+          <a href="${buildTrackedUrl(o.url, o.id)}" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: none;">
+            Открыть →
+          </a>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  // Фильтры
+  document.querySelectorAll(".filter-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      renderOffers();
+    });
+  });
+
+  // 2-шаговый квиз
+  const quizProgress = document.getElementById("quizProgress");
+  const quizTitle = document.getElementById("quizTitle");
+  const quizOptions = document.getElementById("quizOptions");
+  const quizBack = document.getElementById("quizBack");
+
+  function renderStep1() {
+    quizProgress.textContent = "Шаг 1 из 2";
+    quizTitle.textContent = "Что вам нужно сейчас?";
+    quizBack.style.display = "none";
+    quizOptions.innerHTML = `
+      <button class="quiz-btn" onclick="renderStep2('reg')">
+        Открыть новое ИП + счет РКО
+        <small>Без госпошлины 800 ₽ и визитов в налоговую</small>
+      </button>
+      <button class="quiz-btn" onclick="renderStep2('rko')">
+        Уже есть ИП или ООО — нужен счет
+        <small>Подбор выгодного РКО или резервного счета за 0 ₽</small>
+      </button>
+    `;
+  }
+
+  window.renderStep2 = function(type) {
+    quizProgress.textContent = "Шаг 2 из 2";
+    quizTitle.textContent = "Какое у вас направление?";
+    quizBack.style.display = "inline-block";
+    quizOptions.innerHTML = `
+      <button class="quiz-btn" onclick="applyQuiz('${type === "reg" ? "reg" : "mp"}')">
+        Маркетплейсы (Wildberries / Ozon / ПВЗ)
+        <small>Нужны нормальные лимиты на вывод и защита от 115-ФЗ</small>
+      </button>
+      <button class="quiz-btn" onclick="applyQuiz('${type}')">
+        Услуги, онлайн-бизнес или офлайн
+        <small>Главное — обслуживание 0 ₽ на старте</small>
+      </button>
+    `;
+  };
+
+  window.applyQuiz = function(filter) {
+    currentFilter = filter;
+    document.querySelectorAll(".filter-pill").forEach(b => {
+      b.classList.toggle("active", b.dataset.filter === filter);
+    });
+    const labels = {
+      reg: "Показаны банки с бесплатной регистрацией ИП и счетом",
+      rko: "Показаны банки для открытия счета действующему ИП/ООО",
+      mp: "Показаны банки для работы с маркетплейсами"
+    };
+    document.getElementById("filterHint").textContent = labels[filter] || "";
+    renderOffers();
+    document.getElementById("offers").scrollIntoView({ behavior: "smooth" });
+  };
+
+  quizBack.addEventListener("click", renderStep1);
+
+  renderStep1();
+  renderOffers();
+</script>
+</body>
+</html>
